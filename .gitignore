@@ -1,0 +1,49 @@
+# Dependencies and build output
+node_modules/
+.pnpm-store/
+dist/
+artifacts/
+release/
+coverage/
+*.tsbuildinfo
+*.obj
+*.pdb
+*.exp
+*.lib
+*.exe
+*.dll
+*.msi
+*.asar
+
+# Tests and local diagnostics
+.security-test-*/
+.build-test-*/
+.acl-debug-*/
+.smoke-test-*/
+.install-check-*/
+*.log
+*.dmp
+docs/dependency-audit.json
+
+# Local settings, credentials and pairing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.mobileconfig
+*.der
+*.bak
+*.tmp
+
+# Editors and operating systems
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

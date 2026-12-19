@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'">
+  <title>Cambridge</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="11" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M7 18c1-4 9-4 10 0" stroke="currentColor" stroke-width="1.6"/></svg><div><h1>Cambridge</h1></div></div>
+      <div class="header-actions"><span id="connectionStatus" class="status-pill" data-state="waiting"><i></i><span id="statusText" role="status">Waiting for iPhone</span></span><button class="button secondary" id="openSettings" aria-haspopup="dialog">Settings</button><button id="outputToggle" class="button primary">Start Virtual Camera</button></div>
+    </header>
+    <main class="workspace">
+      <aside class="sidebar">
+<section><h2 class="section-label">iPhone Sources <span id="sourceCount" class="count">0</span></h2><div class="source-card"><svg class="device-icon" width="22" height="28" viewBox="0 0 24 30" fill="none" aria-hidden="true"><rect x="5" y="2" width="14" height="26" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M10 24h4M10 5h4" stroke="currentColor" stroke-width="1.5"/></svg><div><strong id="sourceName">iPhone camera</strong><p id="sourceState" class="muted">Not connected</p></div><i class="source-dot"></i></div><button id="openPairing" class="button secondary full">+ Pair New iPhone</button></section><section class="routing"><h2 class="section-label">App Output <span class="count">Windows</span></h2><div class="source-card"><div><strong>Cambridge Virtual Camera</strong><p class="muted" id="outputState">Virtual camera off</p></div></div></section><div class="side-guide"><h2 class="section-label">Open in Safari</h2><strong id="quickAddress"></strong><p class="muted">IP fallback in Pair New iPhone.</p></div>
+
+      </aside>
+      <section class="stage-column">
+        <section class="card stage-card">
+          <div class="card-heading"><div><h2 class="preview-title">Camera Preview</h2><p class="muted" id="mediaPath">Local network</p></div><span class="preview-mode" id="stageState">Waiting</span></div>
+          <div class="preview" id="previewBox">
+            <video id="receiverVideo" autoplay playsinline muted></video>
+            <div class="empty-state" id="previewEmpty"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="12" width="34" height="27" rx="7" stroke="currentColor" stroke-width="1.5"/><path d="M16 12l3-5h10l3 5" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="25" r="7" stroke="currentColor" stroke-width="1.5"/></svg><h2>Connect your iPhone</h2><p>Choose Pair New iPhone to get started.</p></div>
+            <div class="empty-state" id="previewMutedNotice" hidden><h2>Preview paused</h2><p>Showing the preview again won't interrupt the stream.</p></div>
+            <span class="preview-label" id="previewLabel">PREVIEW</span>
+          </div>
+          <div class="quick-dock"><span class="muted">Preview only</span><div class="preview-actions"><label class="toggle compact"><input id="mirror" type="checkbox"><span>Mirror</span></label><button id="btnTogglePreview" class="button secondary" aria-pressed="false">Hide preview</button></div></div>
+          <div class="metrics-strip"><div><span>Resolution</span><strong id="metricRes">—</strong></div><div><span>Received FPS</span><strong id="metricFps">—</strong></div><div><span>Bitrate</span><strong id="metricBitrate">—</strong></div></div>
+        </section>
+        <details id="diagnostics" class="card diagnostics">
+          <summary><span>Performance diagnostics</span><span class="disclosure" aria-hidden="true">+</span></summary>
+          <div class="diagnostic-grid">
+            <div><span>Media adapter</span><strong id="metricRoute"></strong></div><div><span>Sent bitrate</span><strong id="metricSend"></strong></div><div><span>Encoder limit</span><strong id="metricLimitation"></strong></div>
+            <div><span>Encode / frame</span><strong id="metricEncodeMs"></strong></div><div><span>Send queue / packet</span><strong id="metricQueue"></strong></div><div><span>Freezes / interval</span><strong id="metricFreezes"></strong></div>
+            <div><span>Captured FPS</span><strong id="metricCapture">—</strong></div><div><span>Encoded FPS</span><strong id="metricEncode">—</strong></div><div><span>Negotiated FPS</span><strong id="metricNegotiated">—</strong></div>
+            <div><span>Camera max FPS</span><strong id="metricCameraMax"></strong></div><div><span>Buffer minimum</span><strong id="metricJitterMin"></strong></div><div><span>Buffer target</span><strong id="metricJitterTarget"></strong></div>
+            <div><span>Network RTT</span><strong id="metricRtt">—</strong></div><div><span>Jitter buffer</span><strong id="metricJitter">—</strong></div><div><span>Decode / frame</span><strong id="metricDecode">—</strong></div>
+            <div><span>Packet loss</span><strong id="metricLoss">—</strong></div><div><span>Dropped frames / interval</span><strong id="metricDrops">—</strong></div><div><span>Codec</span><strong id="metricCodec">—</strong></div>
+            <div><span>Camera IPC / frame</span><strong id="metricSize"></strong></div><div><span>Frame copy time</span><strong id="metricCopy"></strong></div><div><span>Camera transfer / frame</span><strong id="metricBridge"></strong></div><div><span>Frames delivered / interval</span><strong id="metricAck"></strong></div><div><span>Output skips / interval</span><strong id="metricSkipped"></strong></div>
+            <div><span>App CPU</span><strong id="metricCpu">—</strong></div><div><span>Working set</span><strong id="metricMemory">—</strong></div><div><span>Applied bitrate ceiling</span><strong id="metricCeiling">—</strong></div>
+          </div>
+          <div class="diagnostic-footer"><p class="muted">RTT is network round-trip time, not end-to-end video latency. Unavailable measurements show —.</p><button id="copyDiagnostics" class="button secondary">Copy diagnostics</button></div>
+        </details>
+
+      </section>
+      <aside class="inspector"><h2 class="section-label">Capture Settings</h2>        <section class="card">
+          <div class="card-heading"><h2>Camera</h2><span class="small-label">Requested settings</span></div>
+          <fieldset id="cameraControls" disabled>
+            <label>Lens<select id="cameraFacing"><option value="environment">Rear camera</option><option value="user">Front camera</option></select></label>
+            <div class="field-row"><label>Resolution<select id="resolution"><option value="720">720p</option><option value="1080" selected>1080p</option><option value="2160">4K</option></select></label><label>Frame rate<select id="frameRate"><option value="30">30 fps</option><option value="60" selected>60 fps</option></select></label></div>
+            <button id="hdDelay" class="button secondary full">HD low delay &middot; 1080p / 30 fps</button>
+            <details class="advanced"><summary>Stream quality</summary><label>Bitrate ceiling<select id="bitrate"><option value="4000000">4 Mbps</option><option value="8000000">8 Mbps</option><option value="12000000" selected>12 Mbps</option><option value="20000000">20 Mbps</option></select></label><label class="toggle"><input id="adaptive" type="checkbox" checked><span>Adapt to network conditions</span></label><label class="toggle"><input id="delayGuard" type="checkbox" checked><span>Reduce to 30 fps, then 720p if delay persists</span></label><p class="muted">The phone may negotiate a lower resolution or frame rate.</p></details>
+          </fieldset>
+          <p id="captureNotice" class="settings-note" role="status" hidden></p>
+          <p id="settingsNote" class="muted settings-note" role="status">Connect your iPhone to adjust capture.</p>
+        </section>
+        <section>
+          <h2 class="section-label">Virtual camera image</h2>
+          <div class="effects-card">
+            <label class="effect-row">Rotation<select id="rotation"><option value="0">Original</option><option value="1">90&deg; right</option><option value="2">180&deg;</option><option value="3">90&deg; left</option></select></label>
+            <label class="effect-row">Performance mode<input type="checkbox" role="switch" id="performanceMode"></label>
+            <p id="engineStatus" class="muted" role="status">Standard output</p>
+            <label class="effect-row">Mirror output<input type="checkbox" role="switch" id="outputMirror"></label>
+          </div>
+          <p class="muted unavailable-note">These changes appear in apps using Cambridge Virtual Camera.</p>
+        </section>
+        <section class="setup-tip"><h2 class="section-label">Using a video app</h2><p>Start Virtual Camera, then choose Cambridge Virtual Camera in your app's camera list.</p></section>
+      </aside>
+    </main>
+  </div>
+  <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="dialog-heading"><h2 id="settingsTitle">Settings</h2><button id="closeSettings" class="button quiet" aria-label="Close settings">&times;</button></div>
+    <label class="effect-row">Appearance<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label class="effect-row">Reconnect after interruptions<input id="reconnect" type="checkbox" role="switch" disabled></label>
+    <p class="muted">Keep Safari open to resume within a minute. After a reload, a longer interruption or with this setting off, select Connect on the PC.</p>
+    <label class="effect-row">Launch at Windows sign-in<input id="startup" type="checkbox" role="switch" disabled></label>
+    <label class="effect-row">Minimize to system tray<input id="minimizeToTray" type="checkbox" role="switch" disabled></label>
+    <label class="effect-row">Keep running when closed<input id="closeToTray" type="checkbox" role="switch" disabled></label>
+    <p class="muted">Double-click the Cambridge tray icon to reopen. Choose Quit to stop the server and camera.</p>
+    <p id="prefResult" role="status"></p>
+  </dialog>
+  <dialog id="pairingDialog" aria-labelledby="pairingTitle"><div class="dialog-heading"><h2 id="pairingTitle">Pair New iPhone</h2><button id="closePairing" class="button quiet" aria-label="Close pairing dialog">&times;</button></div>
+    <div class="segmented" id="links" role="group" aria-label="Connection">
+      <button data-link="lan" aria-pressed="true">Wi-Fi / LAN</button>
+      <button data-link="direct" aria-pressed="false">DirectLink</button>
+      <button data-link="usb" aria-pressed="false">USB</button>
+    </div>
+    <p id="linkHelp" class="muted"></p>
+    <button id="hotspot" class="button secondary full" hidden>Open Windows Mobile hotspot</button>
+    <p id="linkStatus" role="status"></p>
+    <div id="linkAddress" class="addresses" hidden><p>Open in Safari</p><strong id="directUrl"></strong></div>
+    <div class="radar"><div id="nearby"></div></div>
+<p id="radarHint" class="muted" role="status"></p>
+<div id="lanAddress" class="addresses"><p>Save in Safari</p><strong id="bookmark"></strong><p>If that page won't load, try this address</p><strong id="ipAddress"></strong></div>
+<div id="remembered"></div>
+<details id="pairingPanel" class="card pairing">
+          <summary><span>QR code, IP address and certificate setup</span><span class="disclosure" aria-hidden="true">+</span></summary>
+          <div class="card-content">
+            <div class="segmented" role="group" aria-label="Pairing step"><button id="btnTabStream" aria-pressed="true">Camera Stream</button><button id="btnTabCa" aria-pressed="false">Install CA Profile</button></div>
+            <div class="qr-wrap"><canvas id="qrCanvas" aria-label="Scan with your iPhone camera"></canvas><p id="qrLoading">Finding your network…</p></div>
+            <p id="pairingHint" class="muted centered">Scan with your iPhone, then open in Safari.</p>
+            <button id="btnCopyUrl" class="button secondary full">Copy pairing link</button>
+            <details class="connection-details"><summary>Connection details</summary><label>Network address<select id="networkAddress" aria-label="Network address"></select></label><input id="primaryUrlInput" aria-label="Pairing link" readonly><p class="muted">Use an address on the same network as your iPhone.</p></details>
+          </div>
+        </details></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

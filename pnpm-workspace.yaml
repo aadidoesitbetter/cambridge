@@ -1,0 +1,11 @@
+allowBuilds:
+  electron: true
+  electron-winstaller: false
+  esbuild: true
+minimumReleaseAgeExclude:
+  - electron@45.8.1
+  - ws@8.23.3
+
+overrides:
+  cross-spawn: 7.1.1
+  semver: 7.8.6
